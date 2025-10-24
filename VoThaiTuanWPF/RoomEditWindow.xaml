@@ -1,0 +1,217 @@
+<Window x:Class="VoThaiTuanWPF.RoomEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Room Details"
+        Height="650" Width="550"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F5F7FA">
+
+    <Window.Resources>
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="CaretBrush" Value="#1E293B"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="0" Margin="0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Padding="30,24">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#6366F1" Offset="0"/>
+                        <GradientStop Color="#8B5CF6" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel>
+                    <TextBlock Text="🛏️" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="HeaderText" 
+                              Text="Add Room" 
+                              FontSize="22" 
+                              FontWeight="Bold" 
+                              Foreground="White" 
+                              HorizontalAlignment="Center"/>
+                    <TextBlock Text="Fill in the room information below" 
+                              FontSize="13" 
+                              Foreground="#E0E7FF" 
+                              HorizontalAlignment="Center"
+                              Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Form -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="30,20">
+                <StackPanel>
+                    <TextBlock Text="Room Number *" 
+                              FontSize="13" 
+                              FontWeight="SemiBold" 
+                              Foreground="#475569"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="txtRoomNumber" 
+                            Style="{StaticResource ModernTextBox}"
+                            Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Room Type *" 
+                              FontSize="13" 
+                              FontWeight="SemiBold" 
+                              Foreground="#475569"
+                              Margin="0,0,0,8"/>
+                    <ComboBox x:Name="cbRoomType" 
+                             Style="{StaticResource ModernComboBox}"
+                             DisplayMemberPath="RoomTypeName" 
+                             SelectedValuePath="RoomTypeID"
+                             Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Description" 
+                              FontSize="13" 
+                              FontWeight="SemiBold" 
+                              Foreground="#475569"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="txtRoomDescription" 
+                            Height="80"
+                            Padding="14,12"
+                            FontSize="14"
+                            Background="White"
+                            Foreground="#1E293B"
+                            CaretBrush="#1E293B"
+                            BorderBrush="#E2E8F0"
+                            BorderThickness="2"
+                            TextWrapping="Wrap" 
+                            AcceptsReturn="True"
+                            VerticalScrollBarVisibility="Auto"
+                            Margin="0,0,0,20">
+                        <TextBox.Style>
+                            <Style TargetType="TextBox">
+                                <Style.Triggers>
+                                    <Trigger Property="IsFocused" Value="True">
+                                        <Setter Property="BorderBrush" Value="#6366F1"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBox.Style>
+                    </TextBox>
+
+                    <TextBlock Text="Max Capacity *" 
+                              FontSize="13" 
+                              FontWeight="SemiBold" 
+                              Foreground="#475569"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="txtMaxCapacity" 
+                            Style="{StaticResource ModernTextBox}"
+                            Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Price Per Day *" 
+                              FontSize="13" 
+                              FontWeight="SemiBold" 
+                              Foreground="#475569"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="txtPricePerDay" 
+                            Style="{StaticResource ModernTextBox}"
+                            Margin="0,0,0,20"/>
+
+                    <Border Background="#FEF2F2" 
+                           CornerRadius="8" 
+                           Padding="12"
+                           Visibility="Collapsed"
+                           x:Name="ErrorBorder"
+                           Margin="0,0,0,20">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚠️" FontSize="16" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="ErrorMessageText" 
+                                      Foreground="#DC2626" 
+                                      FontSize="13"
+                                      TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Buttons -->
+            <Border Grid.Row="2" 
+                    Background="#F8FAFC" 
+                    Padding="30,20"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button x:Name="CancelButton" 
+                           Grid.Column="0"
+                           Content="✕ Cancel" 
+                           Style="{StaticResource ModernButton}"
+                           Background="#94A3B8"
+                           Padding="20,0"
+                           Margin="0,0,8,0"
+                           Click="CancelButton_Click"/>
+                    
+                    <Button x:Name="SaveButton" 
+                           Grid.Column="1"
+                           Content="✓ Save Room" 
+                           Style="{StaticResource ModernButton}"
+                           Padding="20,0"
+                           Margin="8,0,0,0"
+                           Click="SaveButton_Click">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#6366F1" Offset="0"/>
+                                <GradientStop Color="#8B5CF6" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
